@@ -1,0 +1,167 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>СПЕЦИФИКАЦИЯ — кухонный гарнитур</title><style>
+body{font-family:"Segoe UI",Arial,sans-serif;margin:24px;background:#f4f6f8;color:#2c3e50}
+.card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.06);border-top:4px solid #ff5722;max-width:1100px;margin:0 auto 20px}
+h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1px;text-align:center}
+.sub{text-align:center;color:#7f8c8d;font-size:12px;margin:2px 0 16px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;background:#eef2f5;padding:12px;border-radius:6px;margin-bottom:16px}
+.info b{display:block;font-size:11px;color:#7f8c8d;margin-bottom:2px}
+.info input{width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px;font-weight:600}
+h3{color:#ff5722;text-transform:uppercase;font-size:13px;border-bottom:2px solid #ff5722;padding-bottom:4px;margin:22px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:10px}
+th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #e6ecf0;font-size:13px}
+th{background:#34495e;color:#fff;font-weight:600}
+td input{width:100%;box-sizing:border-box;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
+td.num{width:34px;color:#7f8c8d;text-align:center}
+td.cnt{width:110px}
+td.del{width:44px;text-align:center}
+.btn{background:#ff5722;color:#fff;border:none;border-radius:4px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:13px}
+.btn.ghost{background:#2980b9}
+.btn.del{background:#e74c3c;padding:3px 8px;font-size:12px}
+.btn.print{background:#27ae60;float:right}
+.sort{background:none;border:none;color:#38bdf8;font-weight:700;cursor:pointer}
+@media print{body{background:#fff;margin:0}.btn,.sort,td.del{display:none!important}td input{border:none;padding:0}.card{box-shadow:none;padding:0;border:none}}
+</style><script>
+function addRow(id){var tb=document.getElementById(id);var tr=document.createElement('tr');
+tr.innerHTML='<td class="num"></td><td><input class="art"></td><td><input class="name"></td><td><input class="cnt"></td><td><input class="cm"></td><td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td>';
+tb.appendChild(tr);renum(id);}
+function delRow(b){b.closest('tr').remove();renum(b.closest('tbody').id);}
+function renum(id){var rs=document.getElementById(id).rows;for(var i=0;i<rs.length;i++)rs[i].cells[0].textContent=i+1;}
+function sortT(id,ci){var tb=document.getElementById(id),rs=Array.prototype.slice.call(tb.rows);
+rs.sort(function(a,b){var x=a.cells[ci].querySelector('input').value.toLowerCase(),y=b.cells[ci].querySelector('input').value.toLowerCase();return x<y?-1:x>y?1:0;});
+rs.forEach(function(r){tb.appendChild(r);});renum(id);}
+window.addEventListener('load',function(){renum('s_body');renum('e_body');renum('f_body');});
+</script></head><body>
+<div class="card">
+<button class="btn print" onclick="window.print()">ПЕЧАТЬ</button>
+<h1>СПЕЦИФИКАЦИЯ К ЗАКАЗУ</h1>
+<div class="sub">листовые материалы · погонные материалы · фурнитура</div>
+<div class="info">
+<div><b>Изделие</b>кухонный гарнитур</div>
+<div><b>Конструктор</b><input id="author" value=""></div>
+<div><b>Дата</b>08.12.2026</div>
+<div><b>Производство</b><input id="prod" value=""></div>
+</div>
+<h3>1. Листовые материалы</h3>
+<table><thead><tr>
+<th class="num">№</th>
+<th>Артикул <button class="sort" onclick="sortT('s_body',1)">⇅</button></th>
+<th>Наименование <button class="sort" onclick="sortT('s_body',2)">⇅</button></th>
+<th class="cnt">Кол-во</th>
+<th>Заметки</th>
+<th class="del"></th>
+</tr></thead>
+<tbody id="s_body"><tr><td class="num"></td>
+<td><input class="art" value="8100 SM"></td>
+<td><input class="name" value="Белый жемчуг ГЛАДКИЙ ЛДСП 2800*2070*16 мм Ultradecor"></td>
+<td><input class="cnt" value="1 лист"></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="0101 РЕ/HDF"></td>
+<td><input class="name" value="Белый 2800*2070*3 мм Сморгонь, 0101 РЕ"></td>
+<td><input class="cnt" value="1 лист"></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="KASTAMONU P001"></td>
+<td><input class="name" value="KASTAMONU P001 Матовый белый 18мм"></td>
+<td><input class="cnt" value="1 лист"></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value=""></td>
+<td><input class="name" value="ЛДСП 16мм."></td>
+<td><input class="cnt" value="0.25 м²"></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr></tbody></table>
+<button class="btn ghost" onclick="addRow('s_body')">+ Добавить позицию</button>
+<h3>2. Погонные материалы</h3>
+<table><thead><tr>
+<th class="num">№</th>
+<th>Артикул <button class="sort" onclick="sortT('e_body',1)">⇅</button></th>
+<th>Наименование <button class="sort" onclick="sortT('e_body',2)">⇅</button></th>
+<th class="cnt">Кол-во</th>
+<th>Заметки</th>
+<th class="del"></th>
+</tr></thead>
+<tbody id="e_body"><tr><td class="num"></td>
+<td><input class="art" value=""></td>
+<td><input class="name" value="Кромка ПВХ Белый жемчуг ГЛАДКИЙ Ultradecor8100 SM 1/19"></td>
+<td><input class="cnt" value="24.54 м.пог"></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value=""></td>
+<td><input class="name" value="Кромка 1*22мм АГТ Р001 Матовый белыйАГТ Р001 22мм"></td>
+<td><input class="cnt" value="13.54 м.пог"></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr></tbody></table>
+<button class="btn ghost" onclick="addRow('e_body')">+ Добавить позицию</button>
+<h3>3. Фурнитура, крепёж и покупные изделия</h3>
+<table><thead><tr>
+<th class="num">№</th>
+<th>Артикул <button class="sort" onclick="sortT('f_body',1)">⇅</button></th>
+<th>Наименование <button class="sort" onclick="sortT('f_body',2)">⇅</button></th>
+<th class="cnt">Кол-во</th>
+<th>Заметки</th>
+<th class="del"></th>
+</tr></thead>
+<tbody id="f_body"><tr><td class="num"></td>
+<td><input class="art" value="EK-7x50"></td>
+<td><input class="name" value="Евровинт 7х50"></td>
+<td><input class="cnt" value="9 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="DS"></td>
+<td><input class="name" value="Демпфер силиконовый"></td>
+<td><input class="cnt" value="6 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="FRM8105"></td>
+<td><input class="name" value="Петля Firmax Advanced PLUS для угловых дверей 90° Anyway Click-On, Soft-Close, угол открывания 110°, 48мм, шуруп"></td>
+<td><input class="cnt" value="2 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="69"></td>
+<td><input class="name" value="Евровинт 7х50"></td>
+<td><input class="cnt" value="8 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="14"></td>
+<td><input class="name" value="Евровинт 7х50"></td>
+<td><input class="cnt" value="9 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="K015.001L.000/RU"></td>
+<td><input class="name" value="Мебельный навес, пластик, 50 кг, Л"></td>
+<td><input class="cnt" value="2 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="K015.001R.000/RU"></td>
+<td><input class="name" value="Мебельный навес, пластик, 50 кг, П"></td>
+<td><input class="cnt" value="2 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="K015.C00L.911/RU"></td>
+<td><input class="name" value="Заглушка для меб. навеса, пластик, белая, Л"></td>
+<td><input class="cnt" value="2 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="K015.C00R.911/RU"></td>
+<td><input class="name" value="Заглушка для меб. навеса, пластик, белая, П"></td>
+<td><input class="cnt" value="2 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value=""></td>
+<td><input class="name" value="Стяжка Хетих TWISTER"></td>
+<td><input class="cnt" value="5 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="FRM8100"></td>
+<td><input class="name" value="Петля для накладных дверей Firmax Advanced PLUS, Soft-Close, Anyway Click-On, угол открывания 110°, 48мм"></td>
+<td><input class="cnt" value="4 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr><tr><td class="num"></td>
+<td><input class="art" value="1 02080 20 YA"></td>
+<td><input class="name" value="K-LINE Полкодержатель, Italiana Ferramenta, никель"></td>
+<td><input class="cnt" value="4 шт."></td>
+<td><input class="cm" value=""></td>
+<td class="del"><button class="btn del" onclick="delRow(this)">✕</button></td></tr></tbody></table>
+<button class="btn ghost" onclick="addRow('f_body')">+ Добавить позицию</button>
+</div></body></html>
